@@ -487,7 +487,10 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistical-measures">10.1. Statistical Measures</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-understanding-statistics-in-a-practical-scenario">10.1.1. Exercise: Understanding Statistics in a Practical Scenario</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measures-of-central-tendency">10.1.1. Measures of Central Tendency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quantiles">10.1.2. Quantiles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measures-of-spread">10.1.3. Measures of Spread</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-understanding-statistics-in-a-practical-scenario">10.1.4. Exercise: Understanding Statistics in a Practical Scenario</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistical-measures-and-distributions">10.2. Statistical Measures and Distributions</a><ul class="nav section-nav flex-column">
@@ -544,47 +547,57 @@ document.write(`
 <p>In the previous sections, we saw that the collection and technical handling (e.g., importing) of data already includes a certain degree of data inspection. Then, during data cleaning we had to look closely at what is in the data and what might be missing. Now, we want to take the next step, which is often done by doing basic statistics and other quick data explorations. A good data exploration phase is like getting a quick snapshot of the data’s characteristics, anomalies, patterns, and relationships. This foundational step often happens immediately after or even during the data acquisition and cleaning phases.</p>
 <section id="statistical-measures">
 <h2><span class="section-number">10.1. </span>Statistical Measures<a class="headerlink" href="#statistical-measures" title="Link to this heading">#</a></h2>
-<p>A comprehensive understanding of the data often starts with basic statistical measures. These measures provide concise summaries, allowing data scientists to grasp the main tendencies and dispersions in the dataset. Many of you will probably (or hopefully?) know many of the measures that are listed in this chapter and the core focus here will be to give a quick refresher. For those of you that feel lost when it comes to basic statistics it would make sense to invest time to gain a more solid foundation into those basics. There are many books, tutorials and courses on this matter, for instance  also the <a class="reference external" href="https://www.w3schools.com/statistics/index.php">w3schools website</a>.</p>
-<ol class="arabic">
-<li><p><strong>Measures of Central Tendency</strong>: These are quintessential in understanding where the ‘center’ of our data lies.</p>
+<p>A comprehensive understanding of the data often starts with basic statistical measures. These measures provide concise summaries, allowing data scientists to quickly grasp main tendencies and dispersions in the dataset. Many of you will (hopefully) already know many of the measures listed in this chapter, so the following is mostly meant as a quick refresher. For those of you who feel lost when it comes to basic statistics, it would make sense to invest some more time to gain a solid foundation of basic statistics. Luckily, there are many books, tutorials, and courses on this matter, for instance the <a class="reference external" href="https://www.w3schools.com/statistics/index.php">w3schools website</a>.</p>
+<section id="measures-of-central-tendency">
+<h3><span class="section-number">10.1.1. </span>Measures of Central Tendency<a class="headerlink" href="#measures-of-central-tendency" title="Link to this heading">#</a></h3>
+<p>These are quintessential in understanding where the ‘center’ of our data lies.</p>
 <ul>
 <li><p><strong>Mean (Arithmetic Mean)</strong>: The arithmetic mean is calculated as the sum of all values divided by the number of values. It’s a common measure to determine the central value in a dataset. Mathematically, if <span class="math notranslate nohighlight">\(X\)</span> is a dataset with <span class="math notranslate nohighlight">\(n\)</span> values, the mean <span class="math notranslate nohighlight">\(\mu\)</span> is calculated as:</p>
 <div class="math notranslate nohighlight">
-\[\mu=\frac{1}{n}\sum_{i=1}^n x_i\]</div>
+\[
+     \mu=\frac{1}{n}\sum_{i=1}^n x_i
+     \]</div>
 </li>
 <li><p><strong>Median</strong>: The median is the middle value of an ordered dataset, separating the higher half from the lower half. If the dataset has an odd number of observations, the median is the middle number. If there’s an even number, it’s the average of the two middle numbers.</p></li>
 <li><p><strong>Mode</strong>: Represents the value that appears most frequently in a dataset. Datasets can have one mode, more than one mode, or no mode at all.</p></li>
 </ul>
-</li>
-<li><p><strong>Quantiles</strong>: They segment the data into intervals that encompass equal fractions. Some of the most common forms of such quantiles are:</p>
+</section>
+<section id="quantiles">
+<h3><span class="section-number">10.1.2. </span>Quantiles<a class="headerlink" href="#quantiles" title="Link to this heading">#</a></h3>
+<p>They segment the data into intervals that encompass equal fractions. Some of the most common forms of such quantiles are:</p>
 <ul class="simple">
 <li><p><strong>Median</strong>: Also known as the 0.5-Quantile, representing the 50th percentile.</p></li>
 <li><p><strong>Quartile</strong>: Segements the data into 4 equal parts.</p></li>
 <li><p><strong>Deciles</strong>: Segments the data into 10 equal parts, marking every 10th percentile.</p></li>
 <li><p><strong>Percentiles</strong>: Denotes specific positions in a data set divided into 100 equal parts.</p></li>
 </ul>
-</li>
-<li><p><strong>Measures of Spread</strong>: While central tendency gives an overview of the data’s central point, measures of spread describe how much the data tends to deviate from that point.</p>
+</section>
+<section id="measures-of-spread">
+<h3><span class="section-number">10.1.3. </span>Measures of Spread<a class="headerlink" href="#measures-of-spread" title="Link to this heading">#</a></h3>
+<p>While central tendency gives an overview of the data’s central point, measures of spread describe how much the data tends to deviate from that point.</p>
 <ul>
 <li><p><strong>Standard Deviation (STD)</strong>: It quantifies the dataset’s variation. A low standard deviation means that values are close to the mean, while a high standard deviation indicates that values are spread out over a wider range.</p>
 <div class="math notranslate nohighlight">
-\[\sigma=\frac{1}{n}\sum_{i=1}^n (x_i−\mu)^2\]</div>
+\[
+     \sigma=\frac{1}{n}\sum_{i=1}^n (x_i−\mu)^2
+     \]</div>
 </li>
 <li><p><strong>Interquartile Range</strong>: Represents the range between the first (25th percentile) and third quartiles (75th percentile).</p></li>
-<li><p><strong>Range</strong>: It’s the simplest measure of spread and is calculated as the difference between the maximum and minimum values in the dataset.</p></li>
+<li><p><strong>Range</strong>: It’s the most straightforward measure of spread and is calculated as the difference between the maximum and minimum values in the dataset.</p></li>
 <li><p><strong>Variance</strong>: The average of the squared differences from the mean, often denoted as σ2σ2.</p></li>
 </ul>
-</li>
-</ol>
+</section>
+<hr class="docutils" />
 <section id="exercise-understanding-statistics-in-a-practical-scenario">
-<h3><span class="section-number">10.1.1. </span>Exercise: Understanding Statistics in a Practical Scenario<a class="headerlink" href="#exercise-understanding-statistics-in-a-practical-scenario" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">10.1.4. </span>Exercise: Understanding Statistics in a Practical Scenario<a class="headerlink" href="#exercise-understanding-statistics-in-a-practical-scenario" title="Link to this heading">#</a></h3>
 <p>Consider the 3rd semester of Media Informatics: The average age (mean) of the students = 22.7 years Standard Deviation (STD) = 2.1 years</p>
-<p>Questions:</p>
+<p>Try to answer the following questions:</p>
 <ol class="arabic simple">
 <li><p>Given the mean and standard deviation, is it probable for there to be students in the 3rd semester of Media Informatics who are older than 40 years?</p></li>
 <li><p>Based on the mean and standard deviation, what would be the estimated minimum and maximum age of the students?</p></li>
-<li><p>Based on the mean, are most of the students above or below 22.7 years of age?</p></li>
+<li><p>Based on the mean, are most students above or below 22.7 years of age?</p></li>
 </ol>
+<hr class="docutils" />
 <p>Below is a quick summary of the measures discussed:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -692,9 +705,23 @@ document.write(`
 <span class="expanded">Hide code cell source</span>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_dist</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">add</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enhanced plotting function to display distributions </span>
-<span class="sd">    with statistics annotations.</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_dist</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">,</span>
+    <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">add</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">],</span>
+    <span class="n">lower_bound</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">upper_bound</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> 
+    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enhanced plotting function to display distributions with statistics annotations,</span>
+<span class="sd">    with options to restrict the histogram&#39;s bounds.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">        data (array-like): The full dataset used for statistical computations.</span>
+<span class="sd">        bins (int): Number of histogram bins.</span>
+<span class="sd">        add (list): List of statistics to annotate. Options: &quot;mean&quot;, &quot;median&quot;.</span>
+<span class="sd">        lower_bound (float, optional): Lower bound for the histogram plot.</span>
+<span class="sd">        upper_bound (float, optional): Upper bound for the histogram plot.</span>
+<span class="sd">        figsize (tuple): The figure size.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_stat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;crimson&quot;</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Draw a vertical line at the statistic&#39;s value&quot;&quot;&quot;</span>
@@ -707,24 +734,32 @@ document.write(`
                 <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
                 <span class="n">verticalalignment</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">)</span>
 
+    <span class="c1"># For histogram, only use data within the provided bounds.</span>
+    <span class="n">data_hist</span> <span class="o">=</span> <span class="n">data</span>
+    <span class="k">if</span> <span class="n">lower_bound</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">data_hist</span> <span class="o">=</span> <span class="n">data_hist</span><span class="p">[</span><span class="n">data_hist</span> <span class="o">&gt;=</span> <span class="n">lower_bound</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">upper_bound</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">data_hist</span> <span class="o">=</span> <span class="n">data_hist</span><span class="p">[</span><span class="n">data_hist</span> <span class="o">&lt;=</span> <span class="n">upper_bound</span><span class="p">]</span>
+
+    <span class="c1"># Create the histogram using the bounded data.</span>
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
-    <span class="n">counts</span><span class="p">,</span> <span class="n">bins</span><span class="p">,</span> <span class="n">patches</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span>
-                                    <span class="n">rwidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">counts</span><span class="p">,</span> <span class="n">bins</span><span class="p">,</span> <span class="n">patches</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data_hist</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">rwidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
                                     <span class="n">color</span><span class="o">=</span><span class="s2">&quot;steelblue&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.75</span><span class="p">)</span>
 
     <span class="n">max_height</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>
 
-    <span class="c1"># Adding statistical lines and text based on options</span>
+    <span class="c1"># Compute statistics on the full data.</span>
     <span class="k">if</span> <span class="s2">&quot;mean&quot;</span> <span class="ow">in</span> <span class="n">add</span><span class="p">:</span>
         <span class="n">mean_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="n">add_stat</span><span class="p">(</span><span class="n">mean_value</span><span class="p">,</span> <span class="mf">0.9</span> <span class="o">*</span> <span class="n">max_height</span><span class="p">,</span> <span class="s2">&quot;mean&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="s2">&quot;median&quot;</span> <span class="ow">in</span> <span class="n">add</span><span class="p">:</span>
         <span class="n">median_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="n">add_stat</span><span class="p">(</span><span class="n">median_value</span><span class="p">,</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">max_height</span><span class="p">,</span> <span class="s2">&quot;median&quot;</span><span class="p">,</span> <span class="s2">&quot;purple&quot;</span><span class="p">)</span>  <span class="c1"># Slightly lower to avoid overlap with mean if close</span>
+        <span class="n">add_stat</span><span class="p">(</span><span class="n">median_value</span><span class="p">,</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">max_height</span><span class="p">,</span> <span class="s2">&quot;median&quot;</span><span class="p">,</span> <span class="s2">&quot;purple&quot;</span><span class="p">)</span>
 
     <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Value&#39;</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Frequency&#39;</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Distribution with Statistical Annotations&#39;</span><span class="p">)</span>
+    <span class="c1">#plt.show()</span>
 </pre></div>
 </div>
 </div>
@@ -1286,7 +1321,7 @@ Try, for instance, to run the following:</p>
 </div></blockquote>
 <p>Real numbers on incomes in Germany, albeit already evaluated, can be found <a class="reference external" href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Einkommen-Einnahmen-Ausgaben/Publikationen/Downloads-Einkommen/einkommensverteilung-2152606139004.pdf;jsessionid=6E880CBD0BFD0E121C71BCEC21D6971B.live742?__blob=publicationFile">here</a>.</p>
 <p>For raw data requests, you can visit <a class="reference external" href="https://paneldata.org/">this site</a>.</p>
-<p>Let’s dive into our fictional, but realistic, data. This data is generated based on an actual distribution from Germany in 2023 (see <a class="reference external" href="https://www.destatis.de/DE/Themen/Arbeit/Verdienste/_Grafik/_Interaktiv/verteilung-bruttomonatsverdienste-vollzeitbeschaeftigung.html">Link to Statistisches Bundesamt</a>).</p>
+<p>Let’s dive into our fictional, but realistic, data. This data is generated based on an actual distribution from Germany in 2024 (see <a class="reference external" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/04/PD25_134_621.html">Link to Statistisches Bundesamt</a>).</p>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1294,50 +1329,67 @@ Try, for instance, to run the following:</p>
 <span class="expanded">Hide code cell source</span>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># First: import recent income data from Germany (2023)</span>
-<span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;verteilung-bruttomonatsverdienste-vollzeitbeschaeftigung.csv&quot;</span>
-<span class="n">path_data</span> <span class="o">=</span> <span class="s2">&quot;../datasets/&quot;</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">invgamma</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">curve_fit</span>
 
-<span class="n">income_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path_data</span><span class="p">,</span> <span class="n">filename</span><span class="p">),</span>
-    <span class="n">delimiter</span><span class="o">=</span><span class="s2">&quot;;&quot;</span><span class="p">,</span>
-<span class="p">)</span>
 
-<span class="c1"># Data conversions</span>
-<span class="n">income_data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;monthly_income_eur&quot;</span><span class="p">,</span> <span class="s2">&quot;fraction&quot;</span><span class="p">]</span>
-<span class="n">income_data</span><span class="o">.</span><span class="n">fraction</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="o">.</span><span class="n">monthly_income_eur</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-<span class="n">income_data</span><span class="p">[[</span><span class="s2">&quot;income_from&quot;</span><span class="p">,</span> <span class="s2">&quot;income_to&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">income_data</span><span class="o">.</span><span class="n">monthly_income_eur</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;–&quot;</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">income_data</span> <span class="o">=</span> <span class="n">income_data</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;monthly_income_eur&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">income_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;income_to&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;income_from&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;unter &quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-<span class="n">income_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;income_from&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span>
-<span class="n">income_data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
-<span class="n">income_data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;25000&quot;</span>  <span class="c1"># properly would be np.inf</span>
-<span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_from&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_from&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-<span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_to&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_to&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-<span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_from&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_from&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_to&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_to&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_center&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_from&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_to&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">income_data</span><span class="p">[</span><span class="s2">&quot;income_from&quot;</span><span class="p">])</span>
+<span class="c1"># Recent income data from Germany (2024) - taken from https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/04/PD25_134_621.html</span>
+<span class="n">income_percentiles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;percentile&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">99</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
+    <span class="s2">&quot;income&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">213_286</span><span class="p">,</span> <span class="mi">97_680</span><span class="p">,</span> <span class="mi">77_105</span><span class="p">,</span> <span class="mi">65_843</span><span class="p">,</span> <span class="mi">58_214</span><span class="p">,</span> <span class="mi">52_159</span><span class="p">,</span> <span class="mi">47_244</span><span class="p">,</span> <span class="mi">42_700</span><span class="p">,</span> <span class="mi">37_944</span><span class="p">,</span> <span class="mi">32_526</span><span class="p">]</span>
+<span class="p">})</span>
 
-<span class="c1"># Second: Generate fake data following the actual distribution </span>
-<span class="c1"># (to produce fake, but realistic data)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">generate_synthetic_data</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">total_entries</span><span class="o">=</span><span class="mi">30000</span><span class="p">):</span>
-    <span class="n">synthetic_data</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="c1"># Functions to generate fake data following the actual distribution (to produce fake but realistic data)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_invgamma</span><span class="p">(</span><span class="n">data_percentiles</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fit an inverse gamma distribution to the given income percentiles.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">        data_percentiles (pd.DataFrame): DataFrame with columns:</span>
+<span class="sd">            - &#39;percentile&#39;: Percentile values (e.g., 10, 20, ..., 99)</span>
+<span class="sd">            - &#39;income&#39;: Income value corresponding to each percentile.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Sort the DataFrame in ascending order by percentile.</span>
+    <span class="n">df_sorted</span> <span class="o">=</span> <span class="n">data_percentiles</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;percentile&quot;</span><span class="p">)</span>
+    
+    <span class="c1"># Convert percentiles into probabilities (e.g., 10 becomes 0.10).</span>
+    <span class="n">probabilities</span> <span class="o">=</span> <span class="n">df_sorted</span><span class="p">[</span><span class="s2">&quot;percentile&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">/</span> <span class="mf">100.0</span>
+    <span class="n">incomes</span> <span class="o">=</span> <span class="n">df_sorted</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 
-    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="n">count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;fraction&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">total_entries</span><span class="p">)</span>
-        <span class="n">synthetic_data</span> <span class="o">+=</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;income_from&#39;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;income_to&#39;</span><span class="p">],</span> <span class="n">count</span><span class="p">))</span>
+    <span class="c1"># Define the model function: the inverse gamma quantile (ppf) at probability &#39;p&#39;.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">invgamma_ppf</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">scale</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">invgamma</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span>
 
-    <span class="c1"># If the total generated data is less than required due to rounding, add the difference randomly</span>
-    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">synthetic_data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">total_entries</span><span class="p">:</span>
-        <span class="n">random_row</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="s1">&#39;fraction&#39;</span><span class="p">)</span>
-        <span class="n">synthetic_data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">random_row</span><span class="p">[</span><span class="s1">&#39;income_from&#39;</span><span class="p">],</span> <span class="n">random_row</span><span class="p">[</span><span class="s1">&#39;income_to&#39;</span><span class="p">]))</span>
+    <span class="c1"># Provide an initial guess for [shape, scale]. </span>
+    <span class="n">initial_guess</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mi">50000</span><span class="p">]</span>
+    
+    <span class="c1"># Fit the inverse gamma quantile function to the provided data.</span>
+    <span class="c1"># We constrain the parameters to be positive.</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">curve_fit</span><span class="p">(</span><span class="n">invgamma_ppf</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">,</span> <span class="n">incomes</span><span class="p">,</span> <span class="n">p0</span><span class="o">=</span><span class="n">initial_guess</span><span class="p">,</span> 
+                          <span class="n">bounds</span><span class="o">=</span><span class="p">([</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">],</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">]))</span>
+    
+    <span class="n">fitted_shape</span><span class="p">,</span> <span class="n">fitted_scale</span> <span class="o">=</span> <span class="n">params</span>
+    <span class="k">return</span> <span class="n">fitted_shape</span><span class="p">,</span> <span class="n">fitted_scale</span>
 
-    <span class="c1"># If the total generated data is more due to rounding, trim the list</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">synthetic_data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">total_entries</span><span class="p">:</span>
-        <span class="n">synthetic_data</span> <span class="o">=</span> <span class="n">synthetic_data</span><span class="p">[:</span><span class="n">total_entries</span><span class="p">]</span>
-
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">synthetic_data</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_synthetic_income_data_invgamma</span><span class="p">(</span><span class="n">data_percentiles</span><span class="p">,</span> <span class="n">total_entries</span><span class="o">=</span><span class="mi">30000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fit an inverse gamma distribution to the provided income percentiles </span>
+<span class="sd">    and generate synthetic income data based on the fitted distribution.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">        data_percentiles (pd.DataFrame): DataFrame containing two columns:</span>
+<span class="sd">            &#39;percentile&#39;: e.g., 10, 20, …, 99</span>
+<span class="sd">            &#39;income&#39;: Corresponding income values</span>
+<span class="sd">        total_entries (int): The number of synthetic income data points to generate.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Fit the parameters (shape and scale) of the inverse gamma.</span>
+    <span class="n">fitted_shape</span><span class="p">,</span> <span class="n">fitted_scale</span> <span class="o">=</span> <span class="n">fit_invgamma</span><span class="p">(</span><span class="n">data_percentiles</span><span class="p">)</span>
+    
+    <span class="c1"># Generate synthetic income data by sampling from the fitted inverse gamma distribution.</span>
+    <span class="n">synthetic_incomes</span> <span class="o">=</span> <span class="n">invgamma</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">fitted_shape</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">fitted_scale</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">total_entries</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">synthetic_incomes</span><span class="p">,</span> <span class="p">(</span><span class="n">fitted_shape</span><span class="p">,</span> <span class="n">fitted_scale</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1345,10 +1397,10 @@ Try, for instance, to run the following:</p>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Code to generate a simulated income distribution for Germany (2023)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Code to generate a simulated income distribution for Germany (2024)</span>
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">synthetic_income_data</span> <span class="o">=</span> <span class="n">generate_synthetic_data</span><span class="p">(</span><span class="n">income_data</span><span class="p">)</span>
-<span class="n">income_simulated</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">synthetic_income_data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">])</span>
+<span class="n">synthetic_incomes</span><span class="p">,</span> <span class="n">parameters</span> <span class="o">=</span> <span class="n">generate_synthetic_income_data_invgamma</span><span class="p">(</span><span class="n">income_percentiles</span><span class="p">)</span>
+<span class="n">income_simulated</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">synthetic_incomes</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">])</span>  <span class="c1"># Set to monthly income</span>
 </pre></div>
 </div>
 </div>
@@ -1356,16 +1408,15 @@ Try, for instance, to run the following:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The visualization will depict income ranges and their frequencies.</span>
-
-<span class="n">plot_dist</span><span class="p">(</span><span class="n">income_simulated</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">],</span> <span class="mi">60</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;median&quot;</span><span class="p">])</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Number of People (Note: simulated data)&quot;</span><span class="p">)</span>
+<span class="n">plot_dist</span><span class="p">(</span><span class="n">income_simulated</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">],</span> <span class="mi">60</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;median&quot;</span><span class="p">],</span> <span class="n">upper_bound</span><span class="o">=</span><span class="mi">20_000</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Number of People (Here: simulated data!)&quot;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Gross Income per Month in € (full time equivalent)&quot;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/89ae3aea3462d5defff5398fa7158d7087dd6eab81ee656829161d388ce16078.png" src="../_images/89ae3aea3462d5defff5398fa7158d7087dd6eab81ee656829161d388ce16078.png" />
+<img alt="../_images/98e34713cfc83c11d8a078d11ab3ea3e82e776e9154b00f52136d3fb56b0397a.png" src="../_images/98e34713cfc83c11d8a078d11ab3ea3e82e776e9154b00f52136d3fb56b0397a.png" />
 </div>
 </div>
 <p>This data shows us the distribution of monthly gross incomes in full time equivalents (that means the income from a 50% job is scaled to a virtual 100% employment). As to be expected (or not?), this distribution is not symetric but represents a <em>right skewed distribution</em>. Typical for such matters, the distribution shows a very long tail towards the right which means that very <em>few</em> people fall into those ranges.</p>
@@ -1401,7 +1452,7 @@ Try, for instance, to run the following:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/0c38dcdb7555022cd4298a25edcb15e69aede5a2536680902c4db66a2d3c83ae.png" src="../_images/0c38dcdb7555022cd4298a25edcb15e69aede5a2536680902c4db66a2d3c83ae.png" />
+<img alt="../_images/2acdab3ec68c738685f6a17f34b49f04312214bb6c8fb6be58a3013897b342ee.png" src="../_images/2acdab3ec68c738685f6a17f34b49f04312214bb6c8fb6be58a3013897b342ee.png" />
 </div>
 </div>
 <p>While both types of plots work from a technical point of few, they are not ideal in this situations. The main issue here is, that the largest part of the figure essential shows virtually nothing (violin plot), or nothing readable (box plot).</p>
@@ -1438,47 +1489,47 @@ Try, for instance, to run the following:</p>
   <tbody>
     <tr>
       <th>0.0</th>
-      <td>54.0</td>
+      <td>1006.255723</td>
     </tr>
     <tr>
       <th>0.1</th>
-      <td>2332.0</td>
+      <td>2373.861557</td>
     </tr>
     <tr>
       <th>0.2</th>
-      <td>2716.0</td>
+      <td>2855.525994</td>
     </tr>
     <tr>
       <th>0.3</th>
-      <td>3038.0</td>
+      <td>3300.041220</td>
     </tr>
     <tr>
       <th>0.4</th>
-      <td>3356.0</td>
+      <td>3754.029137</td>
     </tr>
     <tr>
       <th>0.5</th>
-      <td>3697.0</td>
+      <td>4246.873829</td>
     </tr>
     <tr>
       <th>0.6</th>
-      <td>4124.0</td>
+      <td>4805.053872</td>
     </tr>
     <tr>
       <th>0.7</th>
-      <td>4683.0</td>
+      <td>5571.647341</td>
     </tr>
     <tr>
       <th>0.8</th>
-      <td>5455.2</td>
+      <td>6657.838875</td>
     </tr>
     <tr>
       <th>0.9</th>
-      <td>6843.0</td>
+      <td>8673.941898</td>
     </tr>
     <tr>
       <th>1.0</th>
-      <td>24997.0</td>
+      <td>83066.013763</td>
     </tr>
   </tbody>
 </table>
@@ -1518,28 +1569,28 @@ Try, for instance, to run the following:</p>
   <tbody>
     <tr>
       <th>0</th>
-      <td>54</td>
-      <td>0</td>
+      <td>4526.549103</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>71</td>
-      <td>0</td>
+      <td>5721.687021</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>60</td>
-      <td>0</td>
+      <td>4857.535719</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>208</td>
-      <td>0</td>
+      <td>4503.894791</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>184</td>
-      <td>0</td>
+      <td>3874.586354</td>
+      <td>4</td>
     </tr>
   </tbody>
 </table>
@@ -1561,7 +1612,7 @@ Try, for instance, to run the following:</p>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Income Decile&quot;</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Number of people in the (fake) dataset&quot;</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Median Monthly Gross Income for Each Income Decile&quot;</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s2">&quot;Generated, fake data (but roughly following actual distributions from 2023 in Germany)&quot;</span><span class="p">,</span> 
+<span class="n">fig</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s2">&quot;Generated, fake data (but roughly following actual distributions from 2024 in Germany)&quot;</span><span class="p">,</span> 
          <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -1569,7 +1620,7 @@ Try, for instance, to run the following:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/191d7acc3d6049d4863ed9adf6495acf520d3d8166b370bf7c6e2946cc3180a5.png" src="../_images/191d7acc3d6049d4863ed9adf6495acf520d3d8166b370bf7c6e2946cc3180a5.png" />
+<img alt="../_images/f54fdf5572517ef28440b8c1e5bc73d9ccba0d9e7f069a9b8239cfaad0084130.png" src="../_images/f54fdf5572517ef28440b8c1e5bc73d9ccba0d9e7f069a9b8239cfaad0084130.png" />
 </div>
 </div>
 <p>Such a breakdown offers more insights into the income disparities.</p>
@@ -1611,43 +1662,43 @@ Try, for instance, to run the following:</p>
   <tbody>
     <tr>
       <th>0</th>
-      <td>4.452750</td>
+      <td>3.906335</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>5.826263</td>
+      <td>5.134855</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>6.626744</td>
+      <td>6.040360</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>7.364136</td>
+      <td>6.903185</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>8.087191</td>
+      <td>7.822355</td>
     </tr>
     <tr>
       <th>5</th>
-      <td>8.997401</td>
+      <td>8.857654</td>
     </tr>
     <tr>
       <th>6</th>
-      <td>10.121344</td>
+      <td>10.133147</td>
     </tr>
     <tr>
       <th>7</th>
-      <td>11.575704</td>
+      <td>11.925972</td>
     </tr>
     <tr>
       <th>8</th>
-      <td>13.951283</td>
+      <td>14.753187</td>
     </tr>
     <tr>
       <th>9</th>
-      <td>22.997184</td>
+      <td>24.522950</td>
     </tr>
   </tbody>
 </table>
@@ -1672,7 +1723,7 @@ Try, for instance, to run the following:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/a8618d186437974ec75fcc56fa25119b8f533ec79393841484154b1694cba37b.png" src="../_images/a8618d186437974ec75fcc56fa25119b8f533ec79393841484154b1694cba37b.png" />
+<img alt="../_images/8a4a51440fb5c3cd5c5510880301d143c48b0161d89facee1303689f4a59a92f.png" src="../_images/8a4a51440fb5c3cd5c5510880301d143c48b0161d89facee1303689f4a59a92f.png" />
 </div>
 </div>
 </section>
@@ -9876,9 +9927,9 @@ maplibre-gl/dist/maplibre-gl.js:
 
 window.Plotly = Plotly;
 return Plotly;
-}));</script>                <div id="b3ff2932-145e-4fba-9369-497f8e70c530" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b3ff2932-145e-4fba-9369-497f8e70c530")) {                    Plotly.newPlot(                        "b3ff2932-145e-4fba-9369-497f8e70c530",                        [{"branchvalues":"total","customdata":{"dtype":"f8","bdata":"zczMzMzM\u002fD9nZmZmZmYOQM3MzMzMzBxAAAAAAAAAKEAAAAAAAIAzQM3MzMzMDExA","shape":"6, 1"},"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hovertemplate":"labels=%{label}\u003cbr\u003eTotal Wealth_sum=%{value}\u003cbr\u003eparent=%{parent}\u003cbr\u003eid=%{id}\u003cbr\u003eTotal Wealth=%{color}\u003cextra\u003e\u003c\u002fextra\u003e","ids":["0-50%","50-60%","60-70%","70-80%","80-90%","90-100%"],"labels":["0-50%","50-60%","60-70%","70-80%","80-90%","90-100%"],"marker":{"coloraxis":"coloraxis","colors":{"dtype":"f8","bdata":"zczMzMzM\u002fD9nZmZmZmYOQM3MzMzMzBxAAAAAAAAAKEAAAAAAAIAzQM3MzMzMDExA"}},"name":"","parents":["","","","","",""],"values":{"dtype":"f8","bdata":"zczMzMzM\u002fD9mZmZmZmYOQM3MzMzMzBxAAAAAAAAAKEAAAAAAAIAzQM3MzMzMDExA"},"type":"treemap"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"coloraxis":{"colorbar":{"title":{"text":"Total Wealth"}},"colorscale":[[0.0,"rgb(3, 35, 51)"],[0.09090909090909091,"rgb(13, 48, 100)"],[0.18181818181818182,"rgb(53, 50, 155)"],[0.2727272727272727,"rgb(93, 62, 153)"],[0.36363636363636365,"rgb(126, 77, 143)"],[0.45454545454545453,"rgb(158, 89, 135)"],[0.5454545454545454,"rgb(193, 100, 121)"],[0.6363636363636364,"rgb(225, 113, 97)"],[0.7272727272727273,"rgb(246, 139, 69)"],[0.8181818181818182,"rgb(251, 173, 60)"],[0.9090909090909091,"rgb(246, 211, 70)"],[1.0,"rgb(231, 250, 90)"]]},"legend":{"tracegroupgap":0},"title":{"text":"Total Wealth for Each Population Percentile"},"margin":{"t":50,"l":25,"r":25,"b":25}},                        {"responsive": true}                    ).then(function(){
+}));</script>                <div id="fd62914a-9a6a-4a75-9c03-4887a3d38e36" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("fd62914a-9a6a-4a75-9c03-4887a3d38e36")) {                    Plotly.newPlot(                        "fd62914a-9a6a-4a75-9c03-4887a3d38e36",                        [{"branchvalues":"total","customdata":{"dtype":"f8","bdata":"zczMzMzM\u002fD9nZmZmZmYOQM3MzMzMzBxAAAAAAAAAKEAAAAAAAIAzQM3MzMzMDExA","shape":"6, 1"},"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hovertemplate":"labels=%{label}\u003cbr\u003eTotal Wealth_sum=%{value}\u003cbr\u003eparent=%{parent}\u003cbr\u003eid=%{id}\u003cbr\u003eTotal Wealth=%{color}\u003cextra\u003e\u003c\u002fextra\u003e","ids":["0-50%","50-60%","60-70%","70-80%","80-90%","90-100%"],"labels":["0-50%","50-60%","60-70%","70-80%","80-90%","90-100%"],"marker":{"coloraxis":"coloraxis","colors":{"dtype":"f8","bdata":"zczMzMzM\u002fD9nZmZmZmYOQM3MzMzMzBxAAAAAAAAAKEAAAAAAAIAzQM3MzMzMDExA"}},"name":"","parents":["","","","","",""],"values":{"dtype":"f8","bdata":"zczMzMzM\u002fD9mZmZmZmYOQM3MzMzMzBxAAAAAAAAAKEAAAAAAAIAzQM3MzMzMDExA"},"type":"treemap"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"coloraxis":{"colorbar":{"title":{"text":"Total Wealth"}},"colorscale":[[0.0,"rgb(3, 35, 51)"],[0.09090909090909091,"rgb(13, 48, 100)"],[0.18181818181818182,"rgb(53, 50, 155)"],[0.2727272727272727,"rgb(93, 62, 153)"],[0.36363636363636365,"rgb(126, 77, 143)"],[0.45454545454545453,"rgb(158, 89, 135)"],[0.5454545454545454,"rgb(193, 100, 121)"],[0.6363636363636364,"rgb(225, 113, 97)"],[0.7272727272727273,"rgb(246, 139, 69)"],[0.8181818181818182,"rgb(251, 173, 60)"],[0.9090909090909091,"rgb(246, 211, 70)"],[1.0,"rgb(231, 250, 90)"]]},"legend":{"tracegroupgap":0},"title":{"text":"Total Wealth for Each Population Percentile"},"margin":{"t":50,"l":25,"r":25,"b":25}},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('b3ff2932-145e-4fba-9369-497f8e70c530');
+var gd = document.getElementById('fd62914a-9a6a-4a75-9c03-4887a3d38e36');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -10148,7 +10199,10 @@ As much as people living in Düsseldorf might want to belive this result, all da
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistical-measures">10.1. Statistical Measures</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-understanding-statistics-in-a-practical-scenario">10.1.1. Exercise: Understanding Statistics in a Practical Scenario</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measures-of-central-tendency">10.1.1. Measures of Central Tendency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quantiles">10.1.2. Quantiles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measures-of-spread">10.1.3. Measures of Spread</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-understanding-statistics-in-a-practical-scenario">10.1.4. Exercise: Understanding Statistics in a Practical Scenario</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistical-measures-and-distributions">10.2. Statistical Measures and Distributions</a><ul class="nav section-nav flex-column">
