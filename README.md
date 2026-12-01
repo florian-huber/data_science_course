@@ -22,23 +22,49 @@ If you use (parts of) this book for your work, please cite the book as:
 *Hands-on Introduction to Data Science with Python.*  
 *v0.27, 2026, Zenodo. [https://doi.org/10.5281/zenodo.10074474](https://zenodo.org/records/20606452)*
 
-## Create new environment for this course (recommended)
-It is recommended to create a new environment for this course with many Python libraries that we will use in the Live Coding sessions. You can simply download the `environment.yml` file in this repository, or clone the repository using:
-```
+## Create a Python environment for this course
+
+This course uses [uv](https://docs.astral.sh/uv/) for Python environment and dependency management.
+
+First, install uv by following the [installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
+
+Clone this repository:
+
+```bash
 git clone https://github.com/florian-huber/data_science_course.git
+cd data_science_course
 ```
-Then, in the folder with the `environment.yml` file simply run:
-```
-conda env create -f environment.yml
-conda activate data_science
-uv pip install -r requirements.in
-```
-This should create a Python 3.12 environment with the packages listed in the yaml-file.
 
-## Build book locally
+Install the course environment:
 
-The current book project is meant to be generated using [*Sphinx*]([https://jupyterbook.org](https://www.sphinx-doc.org/en/master/index.html)). 
-The html rendered version can be generated locally by running:
+```bash
+uv sync
 ```
-sphinx-build -E -a -b html . _build/html
+
+This automatically creates a virtual environment using Python 3.12 and installs the Python libraries required for the course.
+
+To start JupyterLab, run:
+
+```bash
+uv run jupyter lab
 ```
+
+Alternatively, you can open the notebooks in VS Code and select the Python interpreter from the `.venv` directory.
+
+## Build the book locally
+
+The book is generated using Sphinx. Additional dependencies required for building the book are available through the optional `dev` extra.
+
+Install the complete environment:
+
+```bash
+uv sync --extra dev
+```
+
+Build the HTML version of the book:
+
+```bash
+uv run --extra dev sphinx-build -E -a -b html . _build/html
+```
+
+The rendered book can then be opened locally at `_build/html/index.html`.

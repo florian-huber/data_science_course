@@ -25,6 +25,8 @@ root_doc = "index"
 
 exclude_patterns = [
     "_build",
+    ".venv",
+    ".jupyter_cache",
     "material_and_raw",
     "README.md",
     "Thumbs.db",
