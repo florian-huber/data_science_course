@@ -1,0 +1,41 @@
+[project]
+name = "data-science-course"
+version = "0.27.0"
+description = "Hands-on Introduction to Data Science with Python"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "colormaps",
+    "faker",
+    "gensim>=4.3.3",
+    "jupyter",
+    "jupyterlab-myst",
+    "llvmlite>=0.43",
+    "matplotlib",
+    "networkx",
+    "nltk",
+    "numba>=0.60",
+    "numpy",
+    "pandas",
+    "plotly",
+    "pyvis",
+    "requests",
+    "scikit-learn>=1.6.0",
+    "scipy>=1.8.0",
+    "seaborn",
+    "spacy>=3.7.0",
+    "tqdm",
+    "umap-learn",
+]
+
+[project.optional-dependencies]
+dev = [
+    "myst-nb",
+    "pytest",
+    "sphinx",
+    "sphinx-book-theme",
+    "sphinx-pdf-generate",
+    "sphinxcontrib-bibtex",
+]
+
+[tool.uv]
+package = false

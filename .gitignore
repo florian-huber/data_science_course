@@ -1,9 +1,24 @@
-_build
-_pdf_source/
-book_pdf/
-datasets_local
-material_and_raw
-.ipynb_checkpoints
+# Virtual environments
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sphinx and Jupyter Book
+_build/
+.jupyter_cache/
+
+# Packaging
+dist/
+build/
+*.egg-info/
+
+prototype/
 
 # Exclude too big datasets (they have download code in the notebooks)
 datasets/madrid_reviews.csv
